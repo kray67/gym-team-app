@@ -66,7 +66,12 @@ class _WorkoutDetailScreenState extends ConsumerState<WorkoutDetailScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.error_outline, size: 40, color: Colors.white38),
+                Icon(Icons.error_outline,
+                    size: 40,
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.38)),
                 const SizedBox(height: 12),
                 const Text(
                   'This workout could not be loaded.',
@@ -74,9 +79,14 @@ class _WorkoutDetailScreenState extends ConsumerState<WorkoutDetailScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 4),
-                const Text(
+                Text(
                   'It may have been deleted or is no longer available.',
-                  style: TextStyle(color: Colors.white54, fontSize: 13),
+                  style: TextStyle(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.54),
+                      fontSize: 13),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -240,19 +250,28 @@ class _CommentsSection extends ConsumerWidget {
     return commentsAsync.when(
       loading: () =>
           const Center(child: CircularProgressIndicator(strokeWidth: 2)),
-      error: (e, _) => const Padding(
-        padding: EdgeInsets.symmetric(vertical: 8),
+      error: (e, _) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
         child: Text(
           'Comments could not be loaded.',
-          style: TextStyle(color: Colors.white38, fontSize: 12),
+          style: TextStyle(
+              color: Theme.of(context)
+                  .colorScheme
+                  .onSurface
+                  .withValues(alpha: 0.38),
+              fontSize: 12),
         ),
       ),
       data: (comments) {
         if (comments.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text('No comments yet.',
-                style: TextStyle(color: Colors.white38)),
+                style: TextStyle(
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.38))),
           );
         }
         return Column(
@@ -296,10 +315,20 @@ class _StatChip extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 14, color: Colors.white54),
+        Icon(icon,
+            size: 14,
+            color: Theme.of(context)
+                .colorScheme
+                .onSurface
+                .withValues(alpha: 0.54)),
         const SizedBox(width: 4),
         Text(label,
-            style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            style: TextStyle(
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withValues(alpha: 0.70),
+                fontSize: 13)),
       ],
     );
   }
@@ -321,37 +350,38 @@ class _ExerciseDetail extends ConsumerWidget {
     final trackingType = entry.exercise?.trackingType ?? 'weight_reps';
     final completedSets = entry.sets.where((s) => s.completed).length;
 
+    final headerColor = Theme.of(context).colorScheme.onSurfaceVariant;
     List<Widget> headerCols;
     switch (trackingType) {
       case 'reps_only':
-        headerCols = const [
-          Expanded(child: Text('REPS', style: TextStyle(fontSize: 11, color: Colors.grey), textAlign: TextAlign.center)),
+        headerCols = [
+          Expanded(child: Text('REPS', style: TextStyle(fontSize: 11, color: headerColor), textAlign: TextAlign.center)),
         ];
         break;
       case 'time':
-        headerCols = const [
-          Expanded(child: Text('TIME', style: TextStyle(fontSize: 11, color: Colors.grey), textAlign: TextAlign.center)),
+        headerCols = [
+          Expanded(child: Text('TIME', style: TextStyle(fontSize: 11, color: headerColor), textAlign: TextAlign.center)),
         ];
         break;
       case 'weight_time':
-        headerCols = const [
-          Expanded(child: Text('KG', style: TextStyle(fontSize: 11, color: Colors.grey), textAlign: TextAlign.center)),
-          SizedBox(width: 8),
-          Expanded(child: Text('TIME', style: TextStyle(fontSize: 11, color: Colors.grey), textAlign: TextAlign.center)),
+        headerCols = [
+          Expanded(child: Text('KG', style: TextStyle(fontSize: 11, color: headerColor), textAlign: TextAlign.center)),
+          const SizedBox(width: 8),
+          Expanded(child: Text('TIME', style: TextStyle(fontSize: 11, color: headerColor), textAlign: TextAlign.center)),
         ];
         break;
       case 'distance_time':
-        headerCols = const [
-          Expanded(child: Text('KM', style: TextStyle(fontSize: 11, color: Colors.grey), textAlign: TextAlign.center)),
-          SizedBox(width: 8),
-          Expanded(child: Text('TIME', style: TextStyle(fontSize: 11, color: Colors.grey), textAlign: TextAlign.center)),
+        headerCols = [
+          Expanded(child: Text('KM', style: TextStyle(fontSize: 11, color: headerColor), textAlign: TextAlign.center)),
+          const SizedBox(width: 8),
+          Expanded(child: Text('TIME', style: TextStyle(fontSize: 11, color: headerColor), textAlign: TextAlign.center)),
         ];
         break;
       default: // weight_reps
-        headerCols = const [
-          Expanded(child: Text('KG', style: TextStyle(fontSize: 11, color: Colors.grey), textAlign: TextAlign.center)),
-          SizedBox(width: 8),
-          Expanded(child: Text('REPS', style: TextStyle(fontSize: 11, color: Colors.grey), textAlign: TextAlign.center)),
+        headerCols = [
+          Expanded(child: Text('KG', style: TextStyle(fontSize: 11, color: headerColor), textAlign: TextAlign.center)),
+          const SizedBox(width: 8),
+          Expanded(child: Text('REPS', style: TextStyle(fontSize: 11, color: headerColor), textAlign: TextAlign.center)),
         ];
     }
 
@@ -374,14 +404,23 @@ class _ExerciseDetail extends ConsumerWidget {
                               color: Theme.of(context).colorScheme.primary)),
                       if (muscleGroup.isNotEmpty)
                         Text(muscleGroup,
-                            style: const TextStyle(
-                                color: Colors.white54, fontSize: 12)),
+                            style: TextStyle(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurface
+                                    .withValues(alpha: 0.54),
+                                fontSize: 12)),
                     ],
                   ),
                 ),
                 Text(
                   '$completedSets/${entry.sets.length} sets',
-                  style: const TextStyle(color: Colors.white38, fontSize: 12),
+                  style: TextStyle(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.38),
+                      fontSize: 12),
                 ),
               ],
             ),
@@ -391,18 +430,18 @@ class _ExerciseDetail extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Row(
                   children: [
-                    const SizedBox(
+                    SizedBox(
                         width: 36,
                         child: Text('SET',
-                            style: TextStyle(fontSize: 11, color: Colors.grey),
+                            style: TextStyle(fontSize: 11, color: headerColor),
                             textAlign: TextAlign.center)),
                     const SizedBox(width: 8),
                     ...headerCols,
                     const SizedBox(width: 8),
-                    const SizedBox(
+                    SizedBox(
                         width: 36,
                         child: Text('✓',
-                            style: TextStyle(fontSize: 11, color: Colors.grey),
+                            style: TextStyle(fontSize: 11, color: headerColor),
                             textAlign: TextAlign.center)),
                   ],
                 ),
@@ -493,7 +532,10 @@ class _SetRow extends StatelessWidget {
                           ? Colors.orange.shade300
                           : set.completed
                               ? Colors.green
-                              : Colors.white70),
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.70)),
                 ),
               ),
               const SizedBox(width: 8),
@@ -504,7 +546,12 @@ class _SetRow extends StatelessWidget {
                 child: Icon(
                   set.completed ? Icons.check_circle : Icons.check_circle_outline,
                   size: 18,
-                  color: set.completed ? Colors.green : Colors.white24,
+                  color: set.completed
+                      ? Colors.green
+                      : Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.24),
                 ),
               ),
             ],

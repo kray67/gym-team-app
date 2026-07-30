@@ -126,7 +126,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   : Row(
                       children: [
                         Icon(kAvatarIcons[_selectedAvatarId!],
-                            size: 16, color: Colors.white54),
+                            size: 16,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.54)),
                         const SizedBox(width: 6),
                         const Text('Icon selected',
                             style: TextStyle(fontSize: 12)),
@@ -318,7 +322,12 @@ class _SwatchPicker extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Solid colors
-        Text('Solid', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white38)),
+        Text('Solid',
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withValues(alpha: 0.38))),
         const SizedBox(height: 8),
         Wrap(
           spacing: 10,
@@ -335,7 +344,12 @@ class _SwatchPicker extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         // Gradients
-        Text('Gradients', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white38)),
+        Text('Gradients',
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withValues(alpha: 0.38))),
         const SizedBox(height: 8),
         Wrap(
           spacing: 10,

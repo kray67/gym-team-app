@@ -169,11 +169,15 @@ class _LiftsBody extends StatelessWidget {
         ),
         const Divider(height: 1),
         if (exercise == null)
-          const Expanded(
+          Expanded(
             child: Center(
               child: Text(
                 'Select an exercise to see rankings',
-                style: TextStyle(color: Colors.white38),
+                style: TextStyle(
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.38)),
               ),
             ),
           )
@@ -207,10 +211,14 @@ class _LeaderboardList extends StatelessWidget {
       data: (entries) {
         final nonZero = entries.where((e) => e.value > 0).toList();
         if (nonZero.isEmpty) {
-          return const Center(
+          return Center(
             child: Text(
               'No data yet',
-              style: TextStyle(color: Colors.white38),
+              style: TextStyle(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.38)),
             ),
           );
         }
@@ -275,8 +283,8 @@ class _RankWidget extends StatelessWidget {
       child: Text(
         '$rank',
         textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: Colors.white38,
+        style: TextStyle(
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
           fontWeight: FontWeight.bold,
         ),
       ),

@@ -56,18 +56,22 @@ class _FeedTab extends ConsumerWidget {
       ),
       data: (items) {
         if (items.isEmpty) {
-          return const Center(
+          final colorScheme = Theme.of(context).colorScheme;
+          return Center(
             child: Padding(
-              padding: EdgeInsets.all(32),
+              padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.people_outline, size: 64, color: Colors.white38),
-                  SizedBox(height: 16),
+                  Icon(Icons.people_outline,
+                      size: 64,
+                      color: colorScheme.onSurface.withValues(alpha: 0.38)),
+                  const SizedBox(height: 16),
                   Text(
                     'Follow other users to see their activity here.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white54),
+                    style: TextStyle(
+                        color: colorScheme.onSurface.withValues(alpha: 0.54)),
                   ),
                 ],
               ),
@@ -127,6 +131,7 @@ class _FeedItemTile extends StatelessWidget {
     final actorId = actor?.id ?? item.actorId;
     final timeAgo = _formatTimeAgo(item.createdAt);
     final sessionId = item.payload['session_id'] as String?;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return InkWell(
       onTap: () => _handleTap(context, sessionId),
@@ -151,8 +156,9 @@ class _FeedItemTile extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(child: _buildTitle(actorName)),
                 Text(timeAgo,
-                    style:
-                        const TextStyle(color: Colors.white38, fontSize: 12)),
+                    style: TextStyle(
+                        color: colorScheme.onSurface.withValues(alpha: 0.38),
+                        fontSize: 12)),
                 const SizedBox(width: 4),
                 _buildTypeIcon(),
               ],

@@ -115,8 +115,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                 child: const Text('Cancel')),
             TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              style:
-                  TextButton.styleFrom(foregroundColor: Colors.red.shade400),
+              style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error),
               child: const Text('Discard'),
             ),
           ],
@@ -496,7 +496,9 @@ class _SupersetPickerSheetState extends State<_SupersetPickerSheet> {
           const SizedBox(height: 4),
           Text(
             'Select at least ${widget.minSelected} exercises',
-            style: const TextStyle(color: Colors.white38, fontSize: 12),
+            style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
+                fontSize: 12),
           ),
           const SizedBox(height: 12),
           ...widget.exercises.map((e) {
@@ -508,7 +510,9 @@ class _SupersetPickerSheetState extends State<_SupersetPickerSheet> {
               title: Text(e.exercise.name),
               subtitle: Text(
                 '${e.exercise.muscleGroup} · ${e.exercise.category}',
-                style: const TextStyle(color: Colors.white38, fontSize: 12),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
+                    fontSize: 12),
               ),
               trailing: isSelected
                   ? CircleAvatar(
@@ -616,12 +620,12 @@ class _SupersetWrapper extends ConsumerWidget {
                   const Spacer(),
                   ReorderableDragStartListener(
                     index: index,
-                    child: const Icon(Icons.drag_handle,
-                        color: Colors.white38, size: 20),
+                    child: Icon(Icons.drag_handle,
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
                   ),
                   PopupMenuButton<String>(
-                    icon: const Icon(Icons.more_horiz,
-                        color: Colors.white38, size: 20),
+                    icon: Icon(Icons.more_horiz,
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
                     onSelected: (v) async {
                       if (v == 'add') {
                         await _showAddToSupersetSheet(
@@ -632,15 +636,15 @@ class _SupersetWrapper extends ConsumerWidget {
                         notifier.removeSuperset(groupId);
                       }
                     },
-                    itemBuilder: (_) => const [
-                      PopupMenuItem(
+                    itemBuilder: (_) => [
+                      const PopupMenuItem(
                           value: 'add', child: Text('Add exercise…')),
-                      PopupMenuItem(
+                      const PopupMenuItem(
                           value: 'break', child: Text('Break Superset')),
                       PopupMenuItem(
                         value: 'remove',
                         child: Text('Remove all',
-                            style: TextStyle(color: Colors.redAccent)),
+                            style: TextStyle(color: Theme.of(context).colorScheme.error)),
                       ),
                     ],
                   ),
@@ -792,7 +796,8 @@ class _ExerciseCard extends ConsumerWidget {
                   Text(
                     label,
                     style: TextStyle(
-                        color: labelColor ?? Colors.white38,
+                        color: labelColor ??
+                            Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(width: 8),
@@ -809,13 +814,13 @@ class _ExerciseCard extends ConsumerWidget {
                   // Drag handle
                   ReorderableDragStartListener(
                     index: index,
-                    child: const Icon(Icons.drag_handle,
-                        color: Colors.white38, size: 20),
+                    child: Icon(Icons.drag_handle,
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
                   ),
                   // Options menu
                   PopupMenuButton<String>(
-                    icon: const Icon(Icons.more_horiz,
-                        color: Colors.white38, size: 20),
+                    icon: Icon(Icons.more_horiz,
+                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
                     onSelected: (v) async {
                       if (v == 'swap') {
                         final result = await context
@@ -881,24 +886,25 @@ class _ExerciseCard extends ConsumerWidget {
                         const PopupMenuItem(
                             value: 'remove_from_ss',
                             child: Text('Remove from Superset')),
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         value: 'remove',
                         child: Text('Remove',
-                            style: TextStyle(color: Colors.redAccent)),
+                            style: TextStyle(color: Theme.of(context).colorScheme.error)),
                       ),
                     ],
                   ),
                 ],
               ),
               Text(entry.exercise.muscleGroup,
-                  style: const TextStyle(
-                      color: Colors.white38, fontSize: 12)),
+                  style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
+                      fontSize: 12)),
               if (entry.note != null && entry.note!.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Text(
                   entry.note!,
-                  style: const TextStyle(
-                      color: Colors.white54,
+                  style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.54),
                       fontSize: 12,
                       fontStyle: FontStyle.italic),
                 ),
@@ -929,7 +935,8 @@ class _ExerciseCard extends ConsumerWidget {
                     icon: const Icon(Icons.add_circle_outline, size: 16),
                     label: const Text('Add Set'),
                     style: TextButton.styleFrom(
-                      foregroundColor: Colors.white38,
+                      foregroundColor:
+                          Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
                       padding: const EdgeInsets.symmetric(
                           horizontal: 4, vertical: 0),
                     ),
@@ -1095,7 +1102,7 @@ class _SetRowState extends ConsumerState<_SetRow> {
             Icon(Icons.fitness_center, size: 16,
                 color: !set.isWarmup
                     ? Theme.of(context).colorScheme.primary
-                    : Colors.white38),
+                    : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)),
             const SizedBox(width: 8),
             Text('Work Set',
                 style: TextStyle(
@@ -1110,7 +1117,7 @@ class _SetRowState extends ConsumerState<_SetRow> {
             Icon(Icons.thermostat, size: 16,
                 color: set.isWarmup
                     ? Colors.orange.shade300
-                    : Colors.white38),
+                    : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)),
             const SizedBox(width: 8),
             Text('Warm-up Set',
                 style: TextStyle(
@@ -1200,7 +1207,9 @@ class _SetRowState extends ConsumerState<_SetRow> {
                 width: _kPrevWPlan,
                 child: Text(
                   widget.prevText ?? '—',
-                  style: const TextStyle(color: Colors.white38, fontSize: 11),
+                  style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
+                      fontSize: 11),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                 ),
@@ -1226,7 +1235,9 @@ class _SetRowState extends ConsumerState<_SetRow> {
                 width: _kPrevW,
                 child: Text(
                   widget.prevText ?? '—',
-                  style: const TextStyle(color: Colors.white38, fontSize: 12),
+                  style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
+                      fontSize: 12),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -1255,7 +1266,9 @@ class _SetRowState extends ConsumerState<_SetRow> {
                   completed ? Icons.check_circle : Icons.check_circle_outline,
                   color: completed
                       ? Colors.green
-                      : canComplete ? Colors.white38 : Colors.white12,
+                      : canComplete
+                          ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)
+                          : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.12),
                 ),
                 onPressed: canComplete
                     ? () => notifier.toggleSetCompleted(widget.exerciseId, set.id)
@@ -1414,7 +1427,7 @@ class _SetMenuCell extends StatelessWidget {
         ? Colors.orange.shade300
         : set.completed
             ? Colors.green
-            : Colors.white70;
+            : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.70);
     return SizedBox(
       width: _kSetW,
       child: Row(
@@ -1424,7 +1437,9 @@ class _SetMenuCell extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
-              child: Icon(Icons.more_vert, size: 13, color: Colors.white24),
+              child: Icon(Icons.more_vert,
+                  size: 13,
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.24)),
             ),
           ),
           Expanded(
@@ -1477,7 +1492,8 @@ class _NumField extends StatelessWidget {
       ),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white24),
+        hintStyle: TextStyle(
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.24)),
         isDense: true,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
@@ -1520,12 +1536,15 @@ class _TimeHeaderLabel extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('TIME', style: TextStyle(fontSize: 11, color: Colors.grey)),
+          Text('TIME',
+              style: TextStyle(
+                  fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
           const SizedBox(width: 2),
           Tooltip(
             message: _kTimeTooltip,
             triggerMode: TooltipTriggerMode.tap,
-            child: const Icon(Icons.info_outline, size: 10, color: Colors.grey),
+            child: Icon(Icons.info_outline,
+                size: 10, color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
         ],
       ),
@@ -1597,7 +1616,8 @@ class _TimeFieldState extends State<_TimeField> {
       ),
       decoration: InputDecoration(
         hintText: '0:00',
-        hintStyle: const TextStyle(color: Colors.white24),
+        hintStyle: TextStyle(
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.24)),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
         border: OutlineInputBorder(

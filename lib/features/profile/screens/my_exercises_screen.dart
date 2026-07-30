@@ -109,7 +109,12 @@ class MyExercisesScreen extends ConsumerWidget {
                 title: Text(ex.name),
                 subtitle: Text(
                   '${ex.category} · ${ex.muscleGroup}',
-                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                  style: TextStyle(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.54),
+                      fontSize: 12),
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,

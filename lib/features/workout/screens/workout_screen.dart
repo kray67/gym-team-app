@@ -187,7 +187,7 @@ class _ActivePlanSection extends ConsumerWidget {
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(
-              backgroundColor: Colors.red.shade700,
+              backgroundColor: Theme.of(ctx).colorScheme.error,
             ),
             child: const Text('Archive'),
           ),
@@ -307,9 +307,11 @@ class _ActivePlanSection extends ConsumerWidget {
 
                 // Exercise list
                 if (sessionExercises.isEmpty)
-                  const Text(
+                  Text(
                     'No exercises in this session.',
-                    style: TextStyle(color: Colors.white54, fontSize: 13),
+                    style: TextStyle(
+                        color: colorScheme.onSurface.withValues(alpha: 0.54),
+                        fontSize: 13),
                   )
                 else
                   ...sessionExercises.map((e) {
@@ -357,8 +359,10 @@ class _ActivePlanSection extends ConsumerWidget {
                           if (setLabel.isNotEmpty)
                             Text(
                               setLabel,
-                              style: const TextStyle(
-                                  fontSize: 12, color: Colors.white54),
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  color: colorScheme.onSurface
+                                      .withValues(alpha: 0.54)),
                             ),
                         ],
                       ),

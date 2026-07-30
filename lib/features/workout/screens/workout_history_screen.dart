@@ -67,12 +67,16 @@ class WorkoutHistoryScreen extends ConsumerWidget {
             return Column(
               children: [
                 if (banner != null) banner,
-                const Expanded(
+                Expanded(
                   child: Center(
                     child: Text(
                       'No workouts yet.\nTap the button below to start.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white54),
+                      style: TextStyle(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.54)),
                     ),
                   ),
                 ),
@@ -119,11 +123,15 @@ class WorkoutHistoryList extends ConsumerWidget {
       ),
       data: (sessions) {
         if (sessions.isEmpty) {
-          return const Center(
+          return Center(
             child: Text(
               'No workouts yet.\nStart a session to see your history here.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white54),
+              style: TextStyle(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.54)),
             ),
           );
         }
@@ -282,25 +290,50 @@ class _SessionCard extends StatelessWidget {
               const SizedBox(height: 4),
               Row(
                 children: [
-                  const Icon(Icons.timer_outlined,
-                      size: 13, color: Colors.white54),
+                  Icon(Icons.timer_outlined,
+                      size: 13,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.54)),
                   const SizedBox(width: 3),
                   Text(durationStr,
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 12)),
+                      style: TextStyle(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.54),
+                          fontSize: 12)),
                   const SizedBox(width: 12),
-                  const Icon(Icons.monitor_weight_outlined,
-                      size: 13, color: Colors.white54),
+                  Icon(Icons.monitor_weight_outlined,
+                      size: 13,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.54)),
                   const SizedBox(width: 3),
                   Text(weightStr,
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 12)),
+                      style: TextStyle(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.54),
+                          fontSize: 12)),
                   const SizedBox(width: 12),
-                  const Icon(Icons.repeat, size: 13, color: Colors.white54),
+                  Icon(Icons.repeat,
+                      size: 13,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.54)),
                   const SizedBox(width: 3),
                   Text('$totalSets sets',
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 12)),
+                      style: TextStyle(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.54),
+                          fontSize: 12)),
                 ],
               ),
             ],

@@ -67,8 +67,8 @@ class _PlanEditorScreenState extends ConsumerState<PlanEditorScreen> {
               child: const Text('Cancel')),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style:
-                TextButton.styleFrom(foregroundColor: Colors.red.shade400),
+            style: TextButton.styleFrom(
+                foregroundColor: Theme.of(ctx).colorScheme.error),
             child: const Text('Discard'),
           ),
         ],
@@ -327,10 +327,11 @@ class _LabeledStepper extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label,
-            style: Theme.of(context)
-                .textTheme
-                .labelMedium
-                ?.copyWith(color: Colors.white54)),
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withValues(alpha: 0.54))),
         const SizedBox(height: 4),
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -342,7 +343,12 @@ class _LabeledStepper extends StatelessWidget {
                 padding: const EdgeInsets.all(6),
                 child: Icon(Icons.remove,
                     size: 18,
-                    color: value > min ? null : Colors.white24),
+                    color: value > min
+                        ? null
+                        : Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.24)),
               ),
             ),
             SizedBox(
@@ -359,7 +365,12 @@ class _LabeledStepper extends StatelessWidget {
                 padding: const EdgeInsets.all(6),
                 child: Icon(Icons.add,
                     size: 18,
-                    color: value < max ? null : Colors.white24),
+                    color: value < max
+                        ? null
+                        : Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.24)),
               ),
             ),
           ],

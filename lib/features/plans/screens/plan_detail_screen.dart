@@ -171,9 +171,14 @@ Future<Map<String, double>?> _show1RMDialog(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'This session uses % of 1RM.\nEnter your one-rep max (kg) for each exercise:',
-              style: TextStyle(color: Colors.white70, fontSize: 13),
+              style: TextStyle(
+                  color: Theme.of(ctx)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.70),
+                  fontSize: 13),
             ),
             const SizedBox(height: 16),
             ...unique.map((e) => Padding(
@@ -251,9 +256,14 @@ Future<Map<String, double>?> showFullPlan1RMDialog(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'This plan uses % of 1RM.\nEnter your current one-rep max (kg) for each exercise:',
-              style: TextStyle(color: Colors.white70, fontSize: 13),
+              style: TextStyle(
+                  color: Theme.of(ctx)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.70),
+                  fontSize: 13),
             ),
             const SizedBox(height: 16),
             ...unique.map((e) => Padding(
@@ -510,7 +520,8 @@ class _PlanDetailScreenState extends ConsumerState<PlanDetailScreen>
                                 FilledButton(
                                   onPressed: () => Navigator.pop(ctx, true),
                                   style: FilledButton.styleFrom(
-                                      backgroundColor: Colors.red.shade800),
+                                      backgroundColor:
+                                          Theme.of(ctx).colorScheme.error),
                                   child: const Text('Archive'),
                                 ),
                               ],
@@ -792,7 +803,12 @@ class _OverviewTab extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             plan.description!,
-            style: const TextStyle(color: Colors.white70, height: 1.5),
+            style: TextStyle(
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withValues(alpha: 0.70),
+                height: 1.5),
           ),
           const SizedBox(height: 24),
         ],
@@ -804,7 +820,11 @@ class _OverviewTab extends StatelessWidget {
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
-          const Divider(color: Colors.white12),
+          Divider(
+              color: Theme.of(context)
+                  .colorScheme
+                  .onSurface
+                  .withValues(alpha: 0.12)),
           if (plan.equipment != null)
             _DetailRow(
               label: 'Equipment',
@@ -844,11 +864,15 @@ class _OverviewTab extends StatelessWidget {
         ],
 
         if (!hasDescription && !hasDetails)
-          const Padding(
-            padding: EdgeInsets.only(top: 32),
+          Padding(
+            padding: const EdgeInsets.only(top: 32),
             child: Center(
               child: Text('No details available.',
-                  style: TextStyle(color: Colors.white38)),
+                  style: TextStyle(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.38))),
             ),
           ),
       ],
@@ -873,7 +897,12 @@ class _DetailRow extends StatelessWidget {
             width: 150,
             child: Text(
               label,
-              style: const TextStyle(color: Colors.white54, fontSize: 14),
+              style: TextStyle(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.54),
+                  fontSize: 14),
             ),
           ),
           Expanded(
@@ -972,15 +1001,24 @@ class _WeekAccordion extends ConsumerWidget {
                 if (weekCompleted)
                   const Icon(Icons.check_circle, size: 16, color: Colors.green)
                 else
-                  const Icon(Icons.calendar_today_outlined,
-                      size: 16, color: Colors.white38),
+                  Icon(Icons.calendar_today_outlined,
+                      size: 16,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.38)),
                 const SizedBox(width: 8),
               ],
               Text(
                 'Week $weekNumber',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: weekCompleted ? Colors.white54 : Colors.white,
+                  color: weekCompleted
+                      ? Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.54)
+                      : Colors.white,
                 ),
               ),
             ],
@@ -1054,8 +1092,12 @@ class _SessionCard extends ConsumerWidget {
         leadingIcon = Icon(Icons.play_circle_outline,
             color: Theme.of(context).colorScheme.primary, size: 20);
       } else {
-        leadingIcon = const Icon(Icons.radio_button_unchecked,
-            color: Colors.white24, size: 20);
+        leadingIcon = Icon(Icons.radio_button_unchecked,
+            color: Theme.of(context)
+                .colorScheme
+                .onSurface
+                .withValues(alpha: 0.24),
+            size: 20);
       }
     }
     // else null → plan not active, no leading icon, title pulls left
@@ -1070,8 +1112,13 @@ class _SessionCard extends ConsumerWidget {
               leading: leadingIcon,
               title: Text('Day $dayNumber',
                   style: const TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: const Text('No exercises',
-                  style: TextStyle(color: Colors.white24, fontSize: 12)),
+              subtitle: Text('No exercises',
+                  style: TextStyle(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.24),
+                      fontSize: 12)),
             )
           : Theme(
               data:
@@ -1085,15 +1132,24 @@ class _SessionCard extends ConsumerWidget {
                   'Day $dayNumber',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: isCompleted ? Colors.white54 : Colors.white,
+                    color: isCompleted
+                        ? Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.54)
+                        : Colors.white,
                   ),
                 ),
                 subtitle: Text(
                   exCount == 0
                       ? 'No exercises'
                       : '$exCount exercise${exCount == 1 ? '' : 's'} · $totalWorkSets set${totalWorkSets == 1 ? '' : 's'}',
-                  style: const TextStyle(
-                      color: Colors.white38, fontSize: 12),
+                  style: TextStyle(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.38),
+                      fontSize: 12),
                 ),
                 children: [
                   Padding(
@@ -1139,8 +1195,11 @@ class _SessionCard extends ConsumerWidget {
                                               ? '$setLine · $target'
                                               : setLine;
                                         }(),
-                                        style: const TextStyle(
-                                          color: Colors.white54,
+                                        style: TextStyle(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurface
+                                              .withValues(alpha: 0.54),
                                           fontSize: 12,
                                         ),
                                       ),
@@ -1151,7 +1210,12 @@ class _SessionCard extends ConsumerWidget {
                             ),
                           ),
                           if (ex != exercises.last)
-                            const Divider(height: 1, color: Colors.white12),
+                            Divider(
+                                height: 1,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurface
+                                    .withValues(alpha: 0.12)),
                         ],
                         if (isActivePlan) ...[
                           const SizedBox(height: 8),
@@ -1171,14 +1235,22 @@ class _SessionCard extends ConsumerWidget {
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              const Icon(Icons.bolt_outlined,
-                                  size: 14, color: Colors.white38),
+                              Icon(Icons.bolt_outlined,
+                                  size: 14,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface
+                                      .withValues(alpha: 0.38)),
                               const SizedBox(width: 6),
-                              const Expanded(
+                              Expanded(
                                 child: Text(
                                   'Set this plan as active to start sessions',
                                   style: TextStyle(
-                                      fontSize: 12, color: Colors.white38),
+                                      fontSize: 12,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurface
+                                          .withValues(alpha: 0.38)),
                                 ),
                               ),
                               TextButton(

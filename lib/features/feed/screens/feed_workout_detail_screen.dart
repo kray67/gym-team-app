@@ -76,6 +76,7 @@ class _FeedWorkoutDetailScreenState
 
     final commentsAsync = ref.watch(feedCommentsProvider(item.id));
     final myUserId = supabase.auth.currentUser!.id;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Workout')),
@@ -104,8 +105,10 @@ class _FeedWorkoutDetailScreenState
                                   fontWeight: FontWeight.bold, fontSize: 15)),
                           Text(
                             DateFormat('MMM d · HH:mm').format(item.createdAt),
-                            style: const TextStyle(
-                                color: Colors.white54, fontSize: 12),
+                            style: TextStyle(
+                                color:
+                                    colorScheme.onSurface.withValues(alpha: 0.54),
+                                fontSize: 12),
                           ),
                         ],
                       ),
@@ -140,25 +143,30 @@ class _FeedWorkoutDetailScreenState
 
                 // ── Simplified exercise table ──────────────────────────────
                 if (exercises.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text('No exercise detail available.',
-                        style: TextStyle(color: Colors.white38)),
+                        style: TextStyle(
+                            color: colorScheme.onSurface.withValues(alpha: 0.38))),
                   )
                 else ...[
                   // Header row
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Row(
                       children: [
                         Expanded(
                           child: Text('Exercise',
                               style: TextStyle(
-                                  fontSize: 11, color: Colors.white38)),
+                                  fontSize: 11,
+                                  color: colorScheme.onSurface
+                                      .withValues(alpha: 0.38))),
                         ),
                         Text('Best Set',
                             style: TextStyle(
-                                fontSize: 11, color: Colors.white38)),
+                                fontSize: 11,
+                                color: colorScheme.onSurface
+                                    .withValues(alpha: 0.38))),
                       ],
                     ),
                   ),
@@ -183,19 +191,23 @@ class _FeedWorkoutDetailScreenState
                 commentsAsync.when(
                   loading: () => const Center(
                       child: CircularProgressIndicator(strokeWidth: 2)),
-                  error: (e, _) => const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
+                  error: (e, _) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text(
                       'Comments could not be loaded.',
-                      style: TextStyle(color: Colors.white38, fontSize: 12),
+                      style: TextStyle(
+                          color: colorScheme.onSurface.withValues(alpha: 0.38),
+                          fontSize: 12),
                     ),
                   ),
                   data: (comments) {
                     if (comments.isEmpty) {
-                      return const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8),
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
                         child: Text('No comments yet.',
-                            style: TextStyle(color: Colors.white38)),
+                            style: TextStyle(
+                                color: colorScheme.onSurface
+                                    .withValues(alpha: 0.38))),
                       );
                     }
                     return Column(
@@ -344,7 +356,10 @@ class _ExerciseRow extends StatelessWidget {
           ),
           Text(
             bestSetStr,
-            style: const TextStyle(fontSize: 13, color: Colors.white70),
+            style: TextStyle(
+                fontSize: 13,
+                color: Theme.of(context).colorScheme.onSurface
+                    .withValues(alpha: 0.70)),
           ),
         ],
       ),

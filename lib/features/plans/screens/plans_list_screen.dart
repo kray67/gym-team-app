@@ -317,7 +317,10 @@ class _PlansListScreenState extends ConsumerState<PlansListScreen> {
                         side: BorderSide(
                           color: _hasActiveFilters
                               ? Theme.of(context).colorScheme.primary
-                              : Colors.white24,
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.24),
                         ),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
@@ -432,7 +435,8 @@ class _PlanCard extends ConsumerWidget {
               child: const Text('Cancel')),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red.shade400),
+            style: TextButton.styleFrom(
+                foregroundColor: Theme.of(ctx).colorScheme.error),
             child: const Text('Delete'),
           ),
         ],
@@ -571,8 +575,7 @@ class _PlanCard extends ConsumerWidget {
                             PopupMenuItem(
                               value: 'delete',
                               child: Text('Delete plan',
-                                  style:
-                                      TextStyle(color: Colors.red.shade400)),
+                                  style: TextStyle(color: cs.error)),
                             ),
                           ],
                         )

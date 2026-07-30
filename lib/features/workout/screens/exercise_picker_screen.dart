@@ -91,7 +91,8 @@ class _ExercisePickerScreenState extends ConsumerState<ExercisePickerScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.redAccent),
+            style: TextButton.styleFrom(
+                foregroundColor: Theme.of(ctx).colorScheme.error),
             child: const Text('Delete'),
           ),
         ],
@@ -269,16 +270,24 @@ class _ExercisePickerScreenState extends ConsumerState<ExercisePickerScreen> {
                               color: Theme.of(context).colorScheme.primary,
                             ),
                           ),
-                          const Text(
+                          Text(
                             'Add an exercise not in the catalog',
-                            style:
-                                TextStyle(fontSize: 12, color: Colors.white54),
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurface
+                                    .withValues(alpha: 0.54)),
                           ),
                         ],
                       ),
                       const Spacer(),
-                      const Icon(Icons.chevron_right,
-                          color: Colors.white38, size: 18),
+                      Icon(Icons.chevron_right,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.38),
+                          size: 18),
                     ],
                   ),
                 ),
@@ -316,7 +325,10 @@ class _ExercisePickerScreenState extends ConsumerState<ExercisePickerScreen> {
                               style: TextStyle(
                                 color: ex.isCustom
                                     ? Theme.of(context).colorScheme.primary
-                                    : Colors.white54,
+                                    : Theme.of(context)
+                                        .colorScheme
+                                        .onSurface
+                                        .withValues(alpha: 0.54),
                                 fontSize: 12,
                               ),
                             ),
@@ -328,8 +340,11 @@ class _ExercisePickerScreenState extends ConsumerState<ExercisePickerScreen> {
                                   PopupMenuButton<String>(
                                     padding: EdgeInsets.zero,
                                     iconSize: 18,
-                                    icon: const Icon(Icons.more_vert,
-                                        color: Colors.white38),
+                                    icon: Icon(Icons.more_vert,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface
+                                            .withValues(alpha: 0.38)),
                                     onSelected: (v) async {
                                       if (v == 'edit') {
                                         await showExerciseFormSheet(context,
@@ -341,11 +356,13 @@ class _ExercisePickerScreenState extends ConsumerState<ExercisePickerScreen> {
                                     itemBuilder: (_) => [
                                       const PopupMenuItem(
                                           value: 'edit', child: Text('Edit')),
-                                      const PopupMenuItem(
+                                      PopupMenuItem(
                                         value: 'delete',
                                         child: Text('Delete',
                                             style: TextStyle(
-                                                color: Colors.redAccent)),
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .error)),
                                       ),
                                     ],
                                   ),

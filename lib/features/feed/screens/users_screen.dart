@@ -22,17 +22,21 @@ class UsersScreen extends ConsumerWidget {
       ),
       data: (users) {
         if (users.isEmpty) {
-          return const Center(
+          final colorScheme = Theme.of(context).colorScheme;
+          return Center(
             child: Padding(
-              padding: EdgeInsets.all(32),
+              padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.group_outlined, size: 64, color: Colors.white38),
-                  SizedBox(height: 16),
+                  Icon(Icons.group_outlined,
+                      size: 64,
+                      color: colorScheme.onSurface.withValues(alpha: 0.38)),
+                  const SizedBox(height: 16),
                   Text(
                     'No other users yet.',
-                    style: TextStyle(color: Colors.white54),
+                    style: TextStyle(
+                        color: colorScheme.onSurface.withValues(alpha: 0.54)),
                   ),
                 ],
               ),
@@ -71,7 +75,12 @@ class _UserTile extends ConsumerWidget {
         avatarColor: user.avatarColor,
       ),
       title: Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
-      subtitle: Text(joined, style: const TextStyle(color: Colors.white54)),
+      subtitle: Text(joined,
+          style: TextStyle(
+              color: Theme.of(context)
+                  .colorScheme
+                  .onSurface
+                  .withValues(alpha: 0.54))),
       trailing: isFollowingAsync.when(
         loading: () => const SizedBox(
           width: 24,

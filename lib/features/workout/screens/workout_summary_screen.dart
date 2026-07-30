@@ -294,8 +294,10 @@ class _ShareCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(date,
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 13)),
+                        style: TextStyle(
+                            color: theme.colorScheme.onSurface
+                                .withValues(alpha: 0.54),
+                            fontSize: 13)),
                   ],
                 ),
               ),
@@ -329,14 +331,20 @@ class _ShareCard extends StatelessWidget {
           const SizedBox(height: 16),
 
           // ── Exercise table ───────────────────────────────────────────────
-          const Row(
+          Row(
             children: [
               Expanded(
                 child: Text('Exercise',
-                    style: TextStyle(fontSize: 11, color: Colors.white38)),
+                    style: TextStyle(
+                        fontSize: 11,
+                        color: theme.colorScheme.onSurface
+                            .withValues(alpha: 0.38))),
               ),
               Text('Best Set',
-                  style: TextStyle(fontSize: 11, color: Colors.white38)),
+                  style: TextStyle(
+                      fontSize: 11,
+                      color: theme.colorScheme.onSurface
+                          .withValues(alpha: 0.38))),
             ],
           ),
           const Divider(height: 12),
@@ -358,8 +366,10 @@ class _ShareCard extends StatelessWidget {
                   ),
                   Text(
                     bestSetStr(ex),
-                    style: const TextStyle(
-                        fontSize: 13, color: Colors.white70),
+                    style: TextStyle(
+                        fontSize: 13,
+                        color: theme.colorScheme.onSurface
+                            .withValues(alpha: 0.70)),
                   ),
                 ],
               ),
@@ -378,13 +388,16 @@ class _StatItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 14, color: Colors.white54),
+        Icon(icon, size: 14, color: colorScheme.onSurface.withValues(alpha: 0.54)),
         const SizedBox(width: 5),
         Text(label,
-            style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            style: TextStyle(
+                color: colorScheme.onSurface.withValues(alpha: 0.70),
+                fontSize: 13)),
       ],
     );
   }
