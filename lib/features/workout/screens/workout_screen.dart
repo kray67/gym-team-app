@@ -9,6 +9,7 @@ import 'package:gym_team/features/plans/screens/plan_detail_screen.dart'
 import 'package:gym_team/features/workout/providers/active_workout_provider.dart';
 import 'package:gym_team/features/workout/providers/workout_history_provider.dart';
 import 'package:gym_team/features/workout/screens/workout_history_screen.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 class WorkoutScreen extends ConsumerStatefulWidget {
   const WorkoutScreen({super.key});
@@ -68,7 +69,10 @@ class _WorkoutTab extends ConsumerWidget {
 
     return activePlanAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Error: $e')),
+      error: (e, _) => ErrorDisplay(
+        error: e,
+        onRetry: () => ref.invalidate(activePlanProvider),
+      ),
       data: (plan) => SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(12, 16, 12, 32),
         child: Column(
@@ -162,12 +166,7 @@ class _ActivePlanSection extends ConsumerWidget {
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: Colors.red.shade800,
-          ),
-        );
+        showErrorSnackBar(context, e);
       }
     }
   }
@@ -202,12 +201,7 @@ class _ActivePlanSection extends ConsumerWidget {
           .clearActivePlan(plan.id);
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: Colors.red.shade800,
-          ),
-        );
+        showErrorSnackBar(context, e);
       }
     }
   }

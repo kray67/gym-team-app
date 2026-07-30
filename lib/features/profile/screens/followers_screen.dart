@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gym_team/features/profile/models/user_profile.dart';
 import 'package:gym_team/features/profile/providers/profile_provider.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 import 'package:gym_team/shared/widgets/user_avatar.dart';
 
 class FollowersScreen extends ConsumerStatefulWidget {
@@ -50,23 +51,33 @@ class _FollowersScreenState extends ConsumerState<FollowersScreen>
       body: TabBarView(
         controller: _tabController,
         children: [
-          _UserList(usersAsync: ref.watch(followersProvider(widget.userId))),
-          _UserList(usersAsync: ref.watch(followingProvider(widget.userId))),
+          _UserList(
+            usersAsync: ref.watch(followersProvider(widget.userId)),
+            provider: followersProvider(widget.userId),
+          ),
+          _UserList(
+            usersAsync: ref.watch(followingProvider(widget.userId)),
+            provider: followingProvider(widget.userId),
+          ),
         ],
       ),
     );
   }
 }
 
-class _UserList extends StatelessWidget {
+class _UserList extends ConsumerWidget {
   final AsyncValue<List<UserProfile>> usersAsync;
-  const _UserList({required this.usersAsync});
+  final ProviderOrFamily provider;
+  const _UserList({required this.usersAsync, required this.provider});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return usersAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Error: $e')),
+      error: (e, _) => ErrorDisplay(
+        error: e,
+        onRetry: () => ref.invalidate(provider),
+      ),
       data: (users) {
         if (users.isEmpty) {
           return const Center(child: Text('No users yet'));

@@ -9,6 +9,7 @@ import 'package:gym_team/features/workout/providers/active_workout_provider.dart
 import 'package:gym_team/features/workout/providers/exercise_records_provider.dart';
 import 'package:gym_team/features/workout/providers/workout_history_provider.dart';
 import 'package:gym_team/features/workout/screens/exercise_picker_screen.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 // Column widths — free workout
 const _kSetW = 44.0; // dots icon + set number
@@ -174,8 +175,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _isSaving = false);
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Failed to save: $e')));
+        showErrorSnackBar(context, e);
       }
     }
   }

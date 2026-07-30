@@ -5,6 +5,7 @@ import 'package:gym_team/features/workout/providers/custom_exercises_notifier.da
 import 'package:gym_team/features/workout/providers/exercises_provider.dart';
 import 'package:gym_team/features/workout/widgets/exercise_form_sheet.dart';
 import 'package:gym_team/shared/models/exercise.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 class MyExercisesScreen extends ConsumerWidget {
   const MyExercisesScreen({super.key});
@@ -41,9 +42,7 @@ class MyExercisesScreen extends ConsumerWidget {
             .delete(ex.id);
       } catch (e) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error deleting exercise: $e')),
-          );
+          showErrorSnackBar(context, e);
         }
       }
     }
@@ -63,7 +62,10 @@ class MyExercisesScreen extends ConsumerWidget {
       ),
       body: asyncExercises.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => ErrorDisplay(
+          error: e,
+          onRetry: () => ref.invalidate(exercisesProvider),
+        ),
         data: (all) {
           final mine = all
               .where((e) => e.isCustom && e.createdBy == userId)

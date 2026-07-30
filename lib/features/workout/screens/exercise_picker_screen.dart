@@ -6,6 +6,7 @@ import 'package:gym_team/features/workout/providers/custom_exercises_notifier.da
 import 'package:gym_team/features/workout/providers/exercises_provider.dart';
 import 'package:gym_team/features/workout/widgets/exercise_form_sheet.dart';
 import 'package:gym_team/shared/models/exercise.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 const _all = 'All';
 
@@ -185,7 +186,10 @@ class _ExercisePickerScreenState extends ConsumerState<ExercisePickerScreen> {
             ),
       body: asyncExercises.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => ErrorDisplay(
+          error: e,
+          onRetry: () => ref.invalidate(exercisesProvider),
+        ),
         data: (all) {
           final filtered = _filtered(all);
 

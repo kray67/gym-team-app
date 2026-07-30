@@ -7,6 +7,7 @@ import 'package:gym_team/features/plans/models/plan_editor_state.dart';
 import 'package:gym_team/features/plans/providers/plan_editor_provider.dart';
 import 'package:gym_team/features/plans/providers/plans_provider.dart';
 import 'package:gym_team/features/workout/screens/exercise_picker_screen.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 // ── Time helpers ──────────────────────────────────────────────────────────────
 
@@ -102,8 +103,7 @@ class _PlanSessionBuilderScreenState
     } catch (e) {
       if (mounted) {
         setState(() => _saving = false);
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Error: $e')));
+        showErrorSnackBar(context, e);
       }
     }
   }

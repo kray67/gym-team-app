@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_team/features/workout/providers/custom_exercises_notifier.dart';
 import 'package:gym_team/shared/models/exercise.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 const _muscleOptions = [
   'Arms', 'Back', 'Chest', 'Core', 'Full-Body',
@@ -97,9 +98,7 @@ class _ExerciseFormSheetState extends ConsumerState<_ExerciseFormSheet> {
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
+        showErrorSnackBar(context, e);
       }
     } finally {
       if (mounted) setState(() => _loading = false);

@@ -5,6 +5,7 @@ import 'package:gym_team/features/leaderboard/models/leaderboard_entry.dart';
 import 'package:gym_team/features/leaderboard/providers/leaderboard_provider.dart';
 import 'package:gym_team/features/workout/screens/exercise_picker_screen.dart';
 import 'package:gym_team/shared/models/exercise.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 import 'package:gym_team/shared/widgets/user_avatar.dart';
 
 enum _Category { attendance, records, lifts }
@@ -202,7 +203,7 @@ class _LeaderboardList extends StatelessWidget {
   Widget build(BuildContext context) {
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Error: $e')),
+      error: (e, _) => ErrorDisplay(error: e),
       data: (entries) {
         final nonZero = entries.where((e) => e.value > 0).toList();
         if (nonZero.isEmpty) {

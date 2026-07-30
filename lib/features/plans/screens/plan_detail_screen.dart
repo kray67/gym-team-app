@@ -12,6 +12,7 @@ import 'package:gym_team/features/plans/providers/plan_editor_provider.dart';
 import 'package:gym_team/features/plans/providers/plans_provider.dart';
 import 'package:gym_team/features/workout/providers/active_workout_provider.dart';
 import 'package:gym_team/features/workout/providers/workout_history_provider.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 import 'package:gym_team/shared/widgets/user_avatar.dart';
 
 const _equipmentLabels = {
@@ -70,12 +71,7 @@ Future<void> activatePlan(
         .setActivePlan(plan.id, {});
   } catch (e) {
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error: $e'),
-          backgroundColor: Colors.red.shade800,
-        ),
-      );
+      showErrorSnackBar(context, e);
     }
     return;
   }
@@ -494,12 +490,7 @@ class _PlanDetailScreenState extends ConsumerState<PlanDetailScreen>
                             }
                           } catch (e) {
                             if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text('Error: $e'),
-                                  backgroundColor: Colors.red.shade800,
-                                ),
-                              );
+                              showErrorSnackBar(context, e);
                             }
                           }
                         } else if (value == 'archive') {
@@ -538,12 +529,7 @@ class _PlanDetailScreenState extends ConsumerState<PlanDetailScreen>
                             }
                           } catch (e) {
                             if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text('Error: $e'),
-                                  backgroundColor: Colors.red.shade800,
-                                ),
-                              );
+                              showErrorSnackBar(context, e);
                             }
                           }
                         }
@@ -575,7 +561,10 @@ class _PlanDetailScreenState extends ConsumerState<PlanDetailScreen>
       ),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => ErrorDisplay(
+          error: e,
+          onRetry: () => ref.invalidate(planDetailProvider(widget.planId)),
+        ),
         data: (plan) => _PlanDetailBody(
           plan: plan,
           isCopy: isCopy,

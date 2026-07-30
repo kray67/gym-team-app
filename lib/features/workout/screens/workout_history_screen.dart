@@ -10,6 +10,7 @@ import 'package:gym_team/features/plans/screens/plan_detail_screen.dart'
 import 'package:gym_team/features/workout/models/workout_session.dart';
 import 'package:gym_team/features/workout/providers/active_workout_provider.dart';
 import 'package:gym_team/features/workout/providers/workout_history_provider.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 class WorkoutHistoryScreen extends ConsumerWidget {
   const WorkoutHistoryScreen({super.key});
@@ -33,7 +34,10 @@ class WorkoutHistoryScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Workout')),
       body: history.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => ErrorDisplay(
+          error: e,
+          onRetry: () => ref.invalidate(workoutHistoryProvider),
+        ),
         data: (sessions) {
           final banner = noActivePlan
               ? Padding(
@@ -109,7 +113,10 @@ class WorkoutHistoryList extends ConsumerWidget {
     final history = ref.watch(workoutHistoryProvider);
     return history.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Error: $e')),
+      error: (e, _) => ErrorDisplay(
+        error: e,
+        onRetry: () => ref.invalidate(workoutHistoryProvider),
+      ),
       data: (sessions) {
         if (sessions.isEmpty) {
           return const Center(

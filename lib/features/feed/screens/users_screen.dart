@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:gym_team/features/profile/models/user_profile.dart';
 import 'package:gym_team/features/profile/providers/profile_provider.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 import 'package:gym_team/shared/widgets/user_avatar.dart';
 
 class UsersScreen extends ConsumerWidget {
@@ -15,7 +16,10 @@ class UsersScreen extends ConsumerWidget {
 
     return usersAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Error: $e')),
+      error: (e, _) => ErrorDisplay(
+        error: e,
+        onRetry: () => ref.invalidate(allUsersProvider),
+      ),
       data: (users) {
         if (users.isEmpty) {
           return const Center(

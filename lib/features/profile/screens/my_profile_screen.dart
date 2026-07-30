@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gym_team/core/supabase/supabase_client.dart';
 import 'package:gym_team/features/profile/providers/profile_provider.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 import 'package:gym_team/shared/widgets/user_avatar.dart';
 
 class MyProfileScreen extends ConsumerWidget {
@@ -33,7 +34,10 @@ class MyProfileScreen extends ConsumerWidget {
       ),
       body: profileAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => ErrorDisplay(
+          error: e,
+          onRetry: () => ref.invalidate(myProfileProvider),
+        ),
         data: (profile) => SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(

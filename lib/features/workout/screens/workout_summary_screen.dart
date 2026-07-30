@@ -14,6 +14,7 @@ import 'package:gym_team/features/workout/models/workout_session.dart';
 import 'package:gym_team/core/utils/formatters.dart';
 import 'package:gym_team/features/workout/providers/exercise_records_provider.dart';
 import 'package:gym_team/features/workout/providers/workout_history_provider.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 class WorkoutSummaryScreen extends ConsumerStatefulWidget {
   final String sessionId;
@@ -156,7 +157,10 @@ class _WorkoutSummaryScreenState extends ConsumerState<WorkoutSummaryScreen> {
       ),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => ErrorDisplay(
+          error: e,
+          onRetry: () => ref.invalidate(workoutDetailProvider(widget.sessionId)),
+        ),
         data: (session) => _buildBody(session, newRecords),
       ),
     );

@@ -6,6 +6,7 @@ import 'package:gym_team/features/plans/models/workout_plan.dart';
 import 'package:gym_team/features/plans/providers/plan_active_notifier.dart';
 import 'package:gym_team/features/plans/providers/plan_editor_provider.dart';
 import 'package:gym_team/features/plans/providers/plans_provider.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 const _difficultyLabels = {
   'novice': 'Novice',
@@ -346,7 +347,10 @@ class _PlansListScreenState extends ConsumerState<PlansListScreen> {
             child: allAsync.when(
               loading: () =>
                   const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Error: $e')),
+              error: (e, _) => ErrorDisplay(
+                error: e,
+                onRetry: () => ref.invalidate(allPlansProvider),
+              ),
               data: (all) {
                 final favoriteIds =
                     favoriteIdsAsync.valueOrNull ?? const <String>{};

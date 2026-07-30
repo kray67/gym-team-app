@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:gym_team/core/theme/app_theme.dart';
 import 'package:gym_team/core/theme/theme_color_notifier.dart';
 import 'package:gym_team/features/auth/providers/auth_provider.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -60,9 +61,7 @@ class SettingsScreen extends ConsumerWidget {
       await ref.read(authNotifierProvider.notifier).deleteAccount();
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error deleting account: $e')),
-        );
+        showErrorSnackBar(context, e);
       }
     }
   }

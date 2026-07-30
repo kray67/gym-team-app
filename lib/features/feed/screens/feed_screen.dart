@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:gym_team/features/feed/models/feed_item.dart';
 import 'package:gym_team/features/feed/providers/feed_provider.dart';
 import 'package:gym_team/features/feed/widgets/reaction_bar.dart';
+import 'package:gym_team/shared/widgets/error_display.dart';
 
 class FeedScreen extends ConsumerWidget {
   const FeedScreen({super.key});
@@ -17,7 +18,10 @@ class FeedScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Feed')),
       body: feedAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error: $e')),
+        error: (e, _) => ErrorDisplay(
+          error: e,
+          onRetry: () => ref.invalidate(activityFeedProvider),
+        ),
         data: (items) {
           if (items.isEmpty) {
             return const Center(
