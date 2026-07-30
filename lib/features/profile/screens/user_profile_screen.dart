@@ -36,11 +36,15 @@ class UserProfileScreen extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  UserAvatar(
-                    name: profile.displayName ?? profile.username,
-                    avatarId: profile.avatarId,
-                    avatarColor: profile.avatarColor,
-                    radius: 36,
+                  Semantics(
+                    label:
+                        'Profile picture of ${profile.displayName ?? profile.username}',
+                    child: UserAvatar(
+                      name: profile.displayName ?? profile.username,
+                      avatarId: profile.avatarId,
+                      avatarColor: profile.avatarColor,
+                      radius: 36,
+                    ),
                   ),
                   const SizedBox(width: 16),
                   Expanded(

@@ -390,6 +390,7 @@ class _PlanDetailScreenState extends ConsumerState<PlanDetailScreen>
                   if (isOwner)
                     IconButton(
                       icon: const Icon(Icons.edit_outlined),
+                      tooltip: 'Edit plan',
                       onPressed: () async {
                         if (!isCopy) {
                           final existing = await supabase

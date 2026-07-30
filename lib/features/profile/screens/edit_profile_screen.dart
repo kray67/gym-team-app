@@ -238,6 +238,22 @@ class _IconPicker extends StatelessWidget {
 
   const _IconPicker({required this.selected, required this.onSelected});
 
+  // Human-readable names matching kAvatarIcons order, for accessibility labels only.
+  static const List<String> _iconLabels = [
+    'Person',
+    'Running',
+    'Fitness',
+    'Gymnastics',
+    'Martial arts',
+    'Meditation',
+    'Accessibility',
+    'Handball',
+    'Basketball',
+    'Soccer',
+    'Tennis',
+    'Emoji people',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Wrap(
@@ -245,34 +261,44 @@ class _IconPicker extends StatelessWidget {
       runSpacing: 10,
       children: [
         // Initials tile
-        _buildTile(
-          context,
-          isSelected: selected == null,
-          onTap: () => onSelected(null),
-          child: Text(
-            'Aa',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: selected == null
-                  ? Theme.of(context).colorScheme.onPrimary
-                  : Theme.of(context).colorScheme.onSurfaceVariant,
+        Semantics(
+          label: 'Initials',
+          selected: selected == null,
+          button: true,
+          child: _buildTile(
+            context,
+            isSelected: selected == null,
+            onTap: () => onSelected(null),
+            child: Text(
+              'Aa',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: selected == null
+                    ? Theme.of(context).colorScheme.onPrimary
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),
         // Icon tiles
         ...List.generate(kAvatarIcons.length, (i) {
           final isSelected = selected == i;
-          return _buildTile(
-            context,
-            isSelected: isSelected,
-            onTap: () => onSelected(i),
-            child: Icon(
-              kAvatarIcons[i],
-              color: isSelected
-                  ? Theme.of(context).colorScheme.onPrimary
-                  : Theme.of(context).colorScheme.onSurfaceVariant,
-              size: 26,
+          return Semantics(
+            label: i < _iconLabels.length ? _iconLabels[i] : 'Icon',
+            selected: isSelected,
+            button: true,
+            child: _buildTile(
+              context,
+              isSelected: isSelected,
+              onTap: () => onSelected(i),
+              child: Icon(
+                kAvatarIcons[i],
+                color: isSelected
+                    ? Theme.of(context).colorScheme.onPrimary
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
+                size: 26,
+              ),
             ),
           );
         }),
@@ -385,22 +411,27 @@ class _SwatchTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Tooltip(
-        message: label ?? hex,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          width: 40,
-          height: 40,
-          decoration: buildAvatarDecoration(hex).copyWith(
-            border: isSelected
-                ? Border.all(color: Colors.white, width: 3)
-                : Border.all(color: Colors.transparent, width: 3),
+    return Semantics(
+      label: label ?? hex,
+      selected: isSelected,
+      button: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Tooltip(
+          message: label ?? hex,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            width: 40,
+            height: 40,
+            decoration: buildAvatarDecoration(hex).copyWith(
+              border: isSelected
+                  ? Border.all(color: Colors.white, width: 3)
+                  : Border.all(color: Colors.transparent, width: 3),
+            ),
+            child: isSelected
+                ? const Icon(Icons.check, color: Colors.white, size: 18)
+                : null,
           ),
-          child: isSelected
-              ? const Icon(Icons.check, color: Colors.white, size: 18)
-              : null,
         ),
       ),
     );

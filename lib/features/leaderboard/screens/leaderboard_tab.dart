@@ -269,23 +269,29 @@ class _RankWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (rank <= 3) {
       final medals = ['🥇', '🥈', '🥉'];
-      return SizedBox(
-        width: 32,
-        child: Text(
-          medals[rank - 1],
-          style: const TextStyle(fontSize: 22),
-          textAlign: TextAlign.center,
+      return Semantics(
+        label: 'Rank $rank',
+        child: SizedBox(
+          width: 32,
+          child: Text(
+            medals[rank - 1],
+            style: const TextStyle(fontSize: 22),
+            textAlign: TextAlign.center,
+          ),
         ),
       );
     }
-    return SizedBox(
-      width: 32,
-      child: Text(
-        '$rank',
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
-          fontWeight: FontWeight.bold,
+    return Semantics(
+      label: 'Rank $rank',
+      child: SizedBox(
+        width: 32,
+        child: Text(
+          '$rank',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38),
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
     );

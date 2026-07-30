@@ -296,6 +296,7 @@ class _PlansListScreenState extends ConsumerState<PlansListScreen> {
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
                               icon: const Icon(Icons.clear, size: 18),
+                              tooltip: 'Clear search',
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() => _searchQuery = '');

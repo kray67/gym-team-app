@@ -36,6 +36,7 @@ class ReactionBar extends ConsumerWidget {
           final isActive =
               reactions.any((rx) => rx.type == type && rx.userId == myUserId);
           return _ReactionChip(
+            type: type,
             emoji: emoji,
             count: count,
             isActive: isActive,
@@ -55,12 +56,14 @@ class ReactionBar extends ConsumerWidget {
 }
 
 class _ReactionChip extends StatelessWidget {
+  final String type;
   final String emoji;
   final int count;
   final bool isActive;
   final VoidCallback onTap;
 
   const _ReactionChip({
+    required this.type,
     required this.emoji,
     required this.count,
     required this.isActive,
@@ -69,7 +72,10 @@ class _ReactionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Semantics(
+      label: '$type reaction, $count${isActive ? ", selected" : ""}',
+      button: true,
+      child: GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(right: 6),
@@ -99,6 +105,7 @@ class _ReactionChip extends StatelessWidget {
             ],
           ],
         ),
+      ),
       ),
     );
   }

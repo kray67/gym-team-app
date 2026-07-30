@@ -90,9 +90,14 @@ class SettingsScreen extends ConsumerWidget {
                 Row(
                   children: AppTheme.seedColors.entries.map((e) {
                     final selected = e.key == currentColor;
+                    final colorName = AppTheme.colorLabels[e.key] ?? e.key;
                     return Padding(
                       padding: const EdgeInsets.only(right: 16),
-                      child: GestureDetector(
+                      child: Semantics(
+                        label: '$colorName theme color',
+                        selected: selected,
+                        button: true,
+                        child: GestureDetector(
                         onTap: () => ref
                             .read(themeColorNotifierProvider.notifier)
                             .setColor(e.key),
@@ -138,6 +143,7 @@ class SettingsScreen extends ConsumerWidget {
                               ),
                             ),
                           ],
+                        ),
                         ),
                       ),
                     );

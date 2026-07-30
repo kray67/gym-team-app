@@ -89,13 +89,19 @@ class _FeedItemTile extends StatelessWidget {
             // ── Actor row ──────────────────────────────────────────────────
             Row(
               children: [
-                GestureDetector(
-                  onTap: _isNotification
-                      ? null
-                      : () => context.push('/user/$actorId'),
-                  child: CircleAvatar(
-                    radius: 18,
-                    child: Text(actorName[0].toUpperCase()),
+                Semantics(
+                  label: _isNotification
+                      ? actorName
+                      : "View $actorName's profile",
+                  button: !_isNotification,
+                  child: GestureDetector(
+                    onTap: _isNotification
+                        ? null
+                        : () => context.push('/user/$actorId'),
+                    child: CircleAvatar(
+                      radius: 18,
+                      child: Text(actorName[0].toUpperCase()),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -178,15 +184,27 @@ class _FeedItemTile extends StatelessWidget {
   Widget _buildTypeIcon() {
     switch (item.type) {
       case 'workout_completed':
-        return const Icon(Icons.fitness_center, size: 18, color: Colors.white38);
+        return Semantics(
+          label: 'Workout completed',
+          child: const Icon(Icons.fitness_center, size: 18, color: Colors.white38),
+        );
       case 'plan_published':
-        return const Icon(Icons.list_alt, size: 18, color: Colors.white38);
+        return Semantics(
+          label: 'Plan published',
+          child: const Icon(Icons.list_alt, size: 18, color: Colors.white38),
+        );
       case 'workout_commented':
-        return const Icon(Icons.comment_outlined,
-            size: 18, color: Colors.white38);
+        return Semantics(
+          label: 'Workout commented',
+          child: const Icon(Icons.comment_outlined,
+              size: 18, color: Colors.white38),
+        );
       case 'workout_reacted':
-        return const Icon(Icons.favorite_outline,
-            size: 18, color: Colors.white38);
+        return Semantics(
+          label: 'Workout reacted',
+          child: const Icon(Icons.favorite_outline,
+              size: 18, color: Colors.white38),
+        );
       default:
         return const SizedBox.shrink();
     }

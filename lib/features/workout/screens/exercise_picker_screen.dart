@@ -133,6 +133,7 @@ class _ExercisePickerScreenState extends ConsumerState<ExercisePickerScreen> {
                 suffixIcon: _query.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear, size: 18),
+                        tooltip: 'Clear search',
                         onPressed: () {
                           _searchCtrl.clear();
                           setState(() => _query = '');

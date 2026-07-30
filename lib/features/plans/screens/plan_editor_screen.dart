@@ -108,6 +108,7 @@ class _PlanEditorScreenState extends ConsumerState<PlanEditorScreen> {
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.close),
+            tooltip: 'Discard',
             onPressed: _confirmDiscard,
           ),
           title: Text(s.planId == null ? 'New Plan' : 'Edit Plan'),

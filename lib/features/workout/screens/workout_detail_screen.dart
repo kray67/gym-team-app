@@ -290,6 +290,7 @@ class _CommentsSection extends ConsumerWidget {
               trailing: isOwn
                   ? IconButton(
                       icon: const Icon(Icons.delete_outline, size: 18),
+                      tooltip: 'Delete comment',
                       onPressed: () => ref
                           .read(commentsNotifierProvider.notifier)
                           .deleteComment(feedItemId, c.id),

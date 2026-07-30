@@ -142,15 +142,21 @@ class _FeedItemTile extends StatelessWidget {
           children: [
             Row(
               children: [
-                GestureDetector(
-                  onTap: _isNotification
-                      ? null
-                      : () => context.push('/user/$actorId'),
-                  child: UserAvatar(
-                    name: actorName,
-                    avatarId: item.actor?.avatarId,
-                    avatarColor: item.actor?.avatarColor,
-                    radius: 18,
+                Semantics(
+                  label: _isNotification
+                      ? actorName
+                      : "View $actorName's profile",
+                  button: !_isNotification,
+                  child: GestureDetector(
+                    onTap: _isNotification
+                        ? null
+                        : () => context.push('/user/$actorId'),
+                    child: UserAvatar(
+                      name: actorName,
+                      avatarId: item.actor?.avatarId,
+                      avatarColor: item.actor?.avatarColor,
+                      radius: 18,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),

@@ -740,10 +740,14 @@ class _PlanSupersetWrapper extends ConsumerWidget {
                         fontSize: 13),
                   ),
                   const Spacer(),
-                  ReorderableDragStartListener(
-                    index: index,
-                    child: Icon(Icons.drag_handle,
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
+                  Semantics(
+                    label: 'Reorder superset',
+                    button: true,
+                    child: ReorderableDragStartListener(
+                      index: index,
+                      child: Icon(Icons.drag_handle,
+                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
+                    ),
                   ),
                   PopupMenuButton<String>(
                     icon: Icon(Icons.more_horiz,
@@ -1042,12 +1046,16 @@ class _ExercisePlanCard extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  ReorderableDragStartListener(
-                    index: index,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 4),
-                      child: Icon(Icons.drag_handle,
-                          color: colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
+                  Semantics(
+                    label: 'Reorder exercise',
+                    button: true,
+                    child: ReorderableDragStartListener(
+                      index: index,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 4),
+                        child: Icon(Icons.drag_handle,
+                            color: colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
+                      ),
                     ),
                   ),
                 ],
@@ -1395,71 +1403,75 @@ class _PlanSetRowState extends ConsumerState<_PlanSetRow> {
       child: Row(
         children: [
           // Set number — tap to toggle warm-up
-          GestureDetector(
-            onTap: () async {
-              final box = context.findRenderObject() as RenderBox?;
-              if (box == null) return;
-              final offset = box.localToGlobal(Offset.zero);
-              final set = widget.set;
-              final choice = await showMenu<String>(
-                context: context,
-                position: RelativeRect.fromLTRB(
-                  offset.dx, offset.dy,
-                  offset.dx + box.size.width, offset.dy + box.size.height,
-                ),
-                items: [
-                  PopupMenuItem(
-                    value: 'work',
-                    child: Row(children: [
-                      Icon(Icons.fitness_center, size: 16,
-                          color: !set.isWarmup
-                              ? Theme.of(context).colorScheme.primary
-                              : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)),
-                      const SizedBox(width: 8),
-                      Text('Work Set',
-                          style: TextStyle(
-                              color: !set.isWarmup
-                                  ? Theme.of(context).colorScheme.primary
-                                  : null)),
-                    ]),
+          Semantics(
+            label: 'Set options',
+            button: true,
+            child: GestureDetector(
+              onTap: () async {
+                final box = context.findRenderObject() as RenderBox?;
+                if (box == null) return;
+                final offset = box.localToGlobal(Offset.zero);
+                final set = widget.set;
+                final choice = await showMenu<String>(
+                  context: context,
+                  position: RelativeRect.fromLTRB(
+                    offset.dx, offset.dy,
+                    offset.dx + box.size.width, offset.dy + box.size.height,
                   ),
-                  PopupMenuItem(
-                    value: 'warmup',
-                    child: Row(children: [
-                      Icon(Icons.thermostat, size: 16,
-                          color: set.isWarmup
-                              ? Colors.orange.shade300
-                              : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)),
-                      const SizedBox(width: 8),
-                      Text('Warm-up Set',
-                          style: TextStyle(
-                              color: set.isWarmup
-                                  ? Colors.orange.shade300
-                                  : null)),
-                    ]),
+                  items: [
+                    PopupMenuItem(
+                      value: 'work',
+                      child: Row(children: [
+                        Icon(Icons.fitness_center, size: 16,
+                            color: !set.isWarmup
+                                ? Theme.of(context).colorScheme.primary
+                                : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)),
+                        const SizedBox(width: 8),
+                        Text('Work Set',
+                            style: TextStyle(
+                                color: !set.isWarmup
+                                    ? Theme.of(context).colorScheme.primary
+                                    : null)),
+                      ]),
+                    ),
+                    PopupMenuItem(
+                      value: 'warmup',
+                      child: Row(children: [
+                        Icon(Icons.thermostat, size: 16,
+                            color: set.isWarmup
+                                ? Colors.orange.shade300
+                                : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)),
+                        const SizedBox(width: 8),
+                        Text('Warm-up Set',
+                            style: TextStyle(
+                                color: set.isWarmup
+                                    ? Colors.orange.shade300
+                                    : null)),
+                      ]),
+                    ),
+                  ],
+                );
+                if (choice == 'work' && set.isWarmup) {
+                  ref
+                      .read(planEditorNotifierProvider.notifier)
+                      .togglePlanSetWarmup(widget.exerciseId, set.id);
+                } else if (choice == 'warmup' && !set.isWarmup) {
+                  ref
+                      .read(planEditorNotifierProvider.notifier)
+                      .togglePlanSetWarmup(widget.exerciseId, set.id);
+                }
+              },
+              child: SizedBox(
+                width: _kSetW,
+                child: Text(
+                  widget.set.isWarmup ? 'W' : '${widget.set.setNumber}',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: widget.set.isWarmup
+                        ? Colors.orange.shade300
+                        : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.70),
                   ),
-                ],
-              );
-              if (choice == 'work' && set.isWarmup) {
-                ref
-                    .read(planEditorNotifierProvider.notifier)
-                    .togglePlanSetWarmup(widget.exerciseId, set.id);
-              } else if (choice == 'warmup' && !set.isWarmup) {
-                ref
-                    .read(planEditorNotifierProvider.notifier)
-                    .togglePlanSetWarmup(widget.exerciseId, set.id);
-              }
-            },
-            child: SizedBox(
-              width: _kSetW,
-              child: Text(
-                widget.set.isWarmup ? 'W' : '${widget.set.setNumber}',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: widget.set.isWarmup
-                      ? Colors.orange.shade300
-                      : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.70),
                 ),
               ),
             ),
@@ -1581,6 +1593,7 @@ class _PlanSetRowState extends ConsumerState<_PlanSetRow> {
                     ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)
                     : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.12),
               ),
+              tooltip: 'Remove set',
               onPressed: widget.canDelete
                   ? () => notifier.removeSetFromExercise(
                       widget.exerciseId, widget.set.id)

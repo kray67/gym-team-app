@@ -87,7 +87,10 @@ class _FeedWorkoutDetailScreenState
               padding: const EdgeInsets.all(16),
               children: [
                 // ── Actor row ─────────────────────────────────────────────
-                GestureDetector(
+                Semantics(
+                  label: "View $actorName's profile",
+                  button: true,
+                  child: GestureDetector(
                   onTap: () => context.push('/user/$actorId'),
                   child: Row(
                     children: [
@@ -113,6 +116,7 @@ class _FeedWorkoutDetailScreenState
                         ],
                       ),
                     ],
+                  ),
                   ),
                 ),
                 const SizedBox(height: 16),

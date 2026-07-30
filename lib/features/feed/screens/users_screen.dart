@@ -69,10 +69,13 @@ class _UserTile extends ConsumerWidget {
         : user.username;
 
     return ListTile(
-      leading: UserAvatar(
-        name: name,
-        avatarId: user.avatarId,
-        avatarColor: user.avatarColor,
+      leading: Semantics(
+        label: 'Profile picture of $name',
+        child: UserAvatar(
+          name: name,
+          avatarId: user.avatarId,
+          avatarColor: user.avatarColor,
+        ),
       ),
       title: Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(joined,

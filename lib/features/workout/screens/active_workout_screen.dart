@@ -202,6 +202,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.close),
+            tooltip: 'Discard workout',
             onPressed: () async {
               if (await _confirmDiscard() && mounted) {
                 ref
@@ -618,10 +619,14 @@ class _SupersetWrapper extends ConsumerWidget {
                         fontSize: 13),
                   ),
                   const Spacer(),
-                  ReorderableDragStartListener(
-                    index: index,
-                    child: Icon(Icons.drag_handle,
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
+                  Semantics(
+                    label: 'Reorder superset',
+                    button: true,
+                    child: ReorderableDragStartListener(
+                      index: index,
+                      child: Icon(Icons.drag_handle,
+                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
+                    ),
                   ),
                   PopupMenuButton<String>(
                     icon: Icon(Icons.more_horiz,
@@ -812,10 +817,14 @@ class _ExerciseCard extends ConsumerWidget {
                     ),
                   ),
                   // Drag handle
-                  ReorderableDragStartListener(
-                    index: index,
-                    child: Icon(Icons.drag_handle,
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
+                  Semantics(
+                    label: 'Reorder exercise',
+                    button: true,
+                    child: ReorderableDragStartListener(
+                      index: index,
+                      child: Icon(Icons.drag_handle,
+                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38), size: 20),
+                    ),
                   ),
                   // Options menu
                   PopupMenuButton<String>(
@@ -1270,6 +1279,7 @@ class _SetRowState extends ConsumerState<_SetRow> {
                           ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.38)
                           : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.12),
                 ),
+                tooltip: completed ? 'Mark incomplete' : 'Mark complete',
                 onPressed: canComplete
                     ? () => notifier.toggleSetCompleted(widget.exerciseId, set.id)
                     : null,
@@ -1432,14 +1442,18 @@ class _SetMenuCell extends StatelessWidget {
       width: _kSetW,
       child: Row(
         children: [
-          GestureDetector(
-            onTap: onTap,
-            behavior: HitTestBehavior.opaque,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
-              child: Icon(Icons.more_vert,
-                  size: 13,
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.24)),
+          Semantics(
+            label: 'Set options',
+            button: true,
+            child: GestureDetector(
+              onTap: onTap,
+              behavior: HitTestBehavior.opaque,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+                child: Icon(Icons.more_vert,
+                    size: 13,
+                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.24)),
+              ),
             ),
           ),
           Expanded(
