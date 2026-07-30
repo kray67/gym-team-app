@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:gym_team/core/utils/formatters.dart';
 import 'package:gym_team/features/plans/models/plan_editor_state.dart';
 import 'package:gym_team/features/plans/providers/plan_editor_provider.dart';
 import 'package:gym_team/features/plans/providers/plans_provider.dart';
@@ -1605,10 +1606,9 @@ class _PlanNumField extends StatelessWidget {
       textAlign: TextAlign.center,
       keyboardType:
           TextInputType.numberWithOptions(decimal: decimal, signed: false),
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(
-            decimal ? RegExp(r'^\d*\.?\d*') : RegExp(r'^\d*')),
-      ],
+      inputFormatters: decimal
+          ? decimalInputFormatters()
+          : [FilteringTextInputFormatter.allow(RegExp(r'^\d*'))],
       style: const TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,

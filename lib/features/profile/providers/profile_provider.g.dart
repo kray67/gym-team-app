@@ -755,7 +755,7 @@ class _IsFollowingProviderElement extends AutoDisposeFutureProviderElement<bool>
   String get userId => (origin as IsFollowingProvider).userId;
 }
 
-String _$allUsersHash() => r'f1269f0f60b0908a7b02da76de4b90bf487bdb56';
+String _$allUsersHash() => r'79e4c19c414f25c28d5162896e409d9071afc890';
 
 /// See also [allUsers].
 @ProviderFor(allUsers)

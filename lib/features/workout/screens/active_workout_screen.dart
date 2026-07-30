@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:gym_team/core/utils/formatters.dart';
 import 'package:gym_team/features/workout/models/active_workout_state.dart';
 import 'package:gym_team/features/workout/providers/active_workout_provider.dart';
 import 'package:gym_team/features/workout/providers/exercise_records_provider.dart';
@@ -161,11 +162,13 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   Future<void> _finish() async {
     setState(() => _isSaving = true);
     try {
-      // Capture sessionId before state is cleared by finishWorkout()
+      // Capture ids before state is cleared by finishWorkout()
       final sessionId = ref.read(activeWorkoutNotifierProvider)!.sessionId;
+      final planId = ref.read(activeWorkoutNotifierProvider)!.planId;
       await ref.read(activeWorkoutNotifierProvider.notifier).finishWorkout();
       if (mounted) {
         ref.invalidate(workoutHistoryProvider);
+        if (planId != null) ref.invalidate(planCompletedSessionsProvider(planId));
         context.pushReplacement('/workout/done/$sessionId');
       }
     } catch (e) {
@@ -1464,10 +1467,9 @@ class _NumField extends StatelessWidget {
       textAlign: TextAlign.center,
       keyboardType:
           TextInputType.numberWithOptions(decimal: decimal, signed: false),
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(
-            decimal ? RegExp(r'^\d*\.?\d*') : RegExp(r'^\d*')),
-      ],
+      inputFormatters: decimal
+          ? decimalInputFormatters()
+          : [FilteringTextInputFormatter.allow(RegExp(r'^\d*'))],
       style: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,

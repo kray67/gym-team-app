@@ -7,7 +7,7 @@ part of 'plan_editor_provider.dart';
 // **************************************************************************
 
 String _$planEditorNotifierHash() =>
-    r'a683a53afba3d45e16884580f5a6b35517259028';
+    r'202c50d18c42bd9124edfeae3e04925cd0cc7c1e';
 
 /// See also [PlanEditorNotifier].
 @ProviderFor(PlanEditorNotifier)

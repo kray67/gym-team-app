@@ -52,20 +52,28 @@ class PlanActiveNotifier extends _$PlanActiveNotifier {
   Future<String> _getOrCreateCopy(String sourcePlanId) async {
     final userId = supabase.auth.currentUser!.id;
 
-    // Look for an existing archived copy first.
-    final existing = await supabase
+    // Look for existing archived copies — restore the most recent, delete the rest.
+    final archived = await supabase
         .from('workout_plans')
         .select('id')
         .eq('source_plan_id', sourcePlanId)
         .eq('owner_id', userId)
         .eq('is_deleted', true)
-        .maybeSingle();
+        .order('created_at', ascending: false);
 
-    if (existing != null) {
-      final copyId = existing['id'] as String;
+    if ((archived as List).isNotEmpty) {
+      final copyId = archived.first['id'] as String;
+      final staleIds =
+          archived.skip(1).map((r) => r['id'] as String).toList();
       await supabase
           .from('workout_plans')
           .update({'is_deleted': false}).eq('id', copyId);
+      if (staleIds.isNotEmpty) {
+        await supabase
+            .from('workout_plans')
+            .delete()
+            .inFilter('id', staleIds);
+      }
       return copyId;
     }
 

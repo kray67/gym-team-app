@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:gym_team/core/supabase/supabase_client.dart';
+import 'package:gym_team/core/utils/formatters.dart';
 import 'package:gym_team/features/plans/models/plan_exercise.dart';
 import 'package:gym_team/features/plans/models/workout_plan.dart';
 import 'package:gym_team/features/plans/providers/plan_active_notifier.dart';
@@ -191,9 +192,7 @@ Future<Map<String, double>?> _show1RMDialog(
                     ),
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*'))
-                    ],
+                    inputFormatters: decimalInputFormatters(),
                   ),
                 )),
           ],
@@ -273,9 +272,7 @@ Future<Map<String, double>?> showFullPlan1RMDialog(
                     ),
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*'))
-                    ],
+                    inputFormatters: decimalInputFormatters(),
                   ),
                 )),
           ],
